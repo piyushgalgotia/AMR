@@ -1,0 +1,32 @@
+[
+    {
+        "height": "320 mm",
+        "id": 1,
+        "level": "1",
+        "pose_w": 0.0079,
+        "pose_z": -1.0,
+        "station_name": "T1",
+        "station_x": -3.554999,
+        "station_y": 3.034999,
+        "steps": 12,
+        "x": 1693,
+        "x_meter": 16.93,
+        "y": 1745,
+        "y_meter": 17.45
+    },
+    {
+        "height": "320 mm",
+        "id": 2,
+        "level": "1",
+        "pose_w": 0.7003,
+        "pose_z": -0.7138,
+        "station_name": "T2",
+        "station_x": 6.565001,
+        "station_y": -3.135001,
+        "steps": 14,
+        "x": 2705,
+        "x_meter": 27.05,
+        "y": 2362,
+        "y_meter": 23.62
+    }
+]

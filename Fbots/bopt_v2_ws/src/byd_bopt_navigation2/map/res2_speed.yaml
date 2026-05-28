@@ -1,0 +1,6 @@
+image: res2_speed.pgm
+resolution: 0.01
+origin: [-20.484999, -20.484999, 0.0]
+negate: 0
+occupied_thresh: 1.0
+free_thresh: 0.0

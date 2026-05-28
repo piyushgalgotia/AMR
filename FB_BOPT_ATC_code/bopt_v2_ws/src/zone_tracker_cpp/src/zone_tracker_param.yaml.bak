@@ -1,0 +1,3 @@
+keepout_zone_map_yaml: second_floor_map_keepout.yaml
+speed_zone_map_yaml: second_floor_map_speed.yaml
+vehicle_corners_anticlock: [[0.2, 0.2], [0.2, -0.2], [-0.2, -0.2], [-0.2, 0.2]]

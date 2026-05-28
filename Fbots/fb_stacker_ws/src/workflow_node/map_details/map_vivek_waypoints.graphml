@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d0" for="node" attr.name="position" attr.type="string"/>
+<graph edgedefault="directed"><node id="2">
+  <data key="d0">3.6999999999999997,56.64</data>
+</node>
+<node id="3">
+  <data key="d0">4.159999999999999,56.67</data>
+</node>
+<node id="4">
+  <data key="d0">4.6499999999999995,56.650000000000006</data>
+</node>
+<node id="27">
+  <data key="d0">4.99,32.8</data>
+</node>
+<node id="28">
+  <data key="d0">5.99,32.8</data>
+</node>
+<node id="29">
+  <data key="d0">6.99,32.8</data>
+</node>
+<node id="30">
+  <data key="d0">7.99,32.8</data>
+</node>
+<node id="31">
+  <data key="d0">8.99,32.8</data>
+</node>
+<node id="32">
+  <data key="d0">9.99,32.8</data>
+</node>
+<node id="33">
+  <data key="d0">10.99,32.8</data>
+</node>
+<node id="34">
+  <data key="d0">11.99,32.8</data>
+</node>
+<node id="35">
+  <data key="d0">12.99,32.8</data>
+</node>
+<node id="36">
+  <data key="d0">13.99,32.8</data>
+</node>
+<node id="37">
+  <data key="d0">14.99,32.8</data>
+</node>
+<node id="38">
+  <data key="d0">15.99,32.8</data>
+</node>
+<node id="39">
+  <data key="d0">16.99,32.8</data>
+</node>
+<node id="40">
+  <data key="d0">17.96,32.78</data>
+</node>
+<node id="48">
+  <data key="d0">19.0,32.78</data>
+</node>
+<node id="20">
+  <data key="d0">19.27,30.7</data>
+</node>
+<node id="41">
+  <data key="d0">19.29,29.69</data>
+</node>
+<node id="42">
+  <data key="d0">19.36,28.75</data>
+</node>
+<node id="1">
+  <data key="d0">19.49,48.834999999999994</data>
+</node>
+<node id="52">
+  <data key="d0">20.0,32.78</data>
+</node>
+<node id="45">
+  <data key="d0">20.58,27.19</data>
+</node>
+<node id="53">
+  <data key="d0">21.0,32.78</data>
+</node>
+<node id="44">
+  <data key="d0">21.58,27.19</data>
+</node>
+<node id="54">
+  <data key="d0">22.0,32.78</data>
+</node>
+<node id="43">
+  <data key="d0">22.57,27.23</data>
+</node>
+<node id="55">
+  <data key="d0">23.0,32.78</data>
+</node>
+<node id="12">
+  <data key="d0">23.56,27.24</data>
+</node>
+<node id="56">
+  <data key="d0">24.0,32.78</data>
+</node>
+<node id="11">
+  <data key="d0">24.56,27.24</data>
+</node>
+<node id="57">
+  <data key="d0">25.0,32.78</data>
+</node>
+<node id="10">
+  <data key="d0">25.56,27.24</data>
+</node>
+<node id="58">
+  <data key="d0">26.0,32.78</data>
+</node>
+<node id="9">
+  <data key="d0">26.56,27.24</data>
+</node>
+<node id="59">
+  <data key="d0">27.0,32.78</data>
+</node>
+<node id="8">
+  <data key="d0">27.56,27.24</data>
+</node>
+<node id="60">
+  <data key="d0">28.0,32.78</data>
+</node>
+<node id="67">
+  <data key="d0">28.55,30.76</data>
+</node>
+<node id="66">
+  <data key="d0">28.55,31.76</data>
+</node>
+<node id="65">
+  <data key="d0">28.55,32.76</data>
+</node>
+<node id="68">
+  <data key="d0">28.57,27.24</data>
+</node>
+<node id="51">
+  <data key="d0">29.57,27.22</data>
+</node>
+<node id="50">
+  <data key="d0">30.34,27.22</data>
+</node>
+<edge source="27" target="28" id="edge_27_to_28"/>
+<edge source="28" target="29" id="edge_28_to_29"/>
+<edge source="28" target="27" id="edge_28_to_27"/>
+<edge source="29" target="30" id="edge_29_to_30"/>
+<edge source="29" target="28" id="edge_29_to_28"/>
+<edge source="30" target="31" id="edge_30_to_31"/>
+<edge source="30" target="29" id="edge_30_to_29"/>
+<edge source="31" target="32" id="edge_31_to_32"/>
+<edge source="31" target="30" id="edge_31_to_30"/>
+<edge source="32" target="33" id="edge_32_to_33"/>
+<edge source="32" target="31" id="edge_32_to_31"/>
+<edge source="33" target="34" id="edge_33_to_34"/>
+<edge source="33" target="32" id="edge_33_to_32"/>
+<edge source="34" target="35" id="edge_34_to_35"/>
+<edge source="34" target="33" id="edge_34_to_33"/>
+<edge source="35" target="36" id="edge_35_to_36"/>
+<edge source="35" target="34" id="edge_35_to_34"/>
+<edge source="36" target="37" id="edge_36_to_37"/>
+<edge source="36" target="35" id="edge_36_to_35"/>
+<edge source="37" target="38" id="edge_37_to_38"/>
+<edge source="37" target="36" id="edge_37_to_36"/>
+<edge source="38" target="39" id="edge_38_to_39"/>
+<edge source="38" target="37" id="edge_38_to_37"/>
+<edge source="39" target="40" id="edge_39_to_40"/>
+<edge source="39" target="38" id="edge_39_to_38"/>
+<edge source="40" target="39" id="edge_40_to_39"/>
+<edge source="40" target="48" id="edge_40_to_48"/>
+<edge source="40" target="20" id="edge_40_to_20"/>
+<edge source="48" target="52" id="edge_48_to_52"/>
+<edge source="48" target="40" id="edge_48_to_40"/>
+<edge source="20" target="41" id="edge_20_to_41"/>
+<edge source="20" target="52" id="edge_20_to_52"/>
+<edge source="20" target="40" id="edge_20_to_40"/>
+<edge source="41" target="42" id="edge_41_to_42"/>
+<edge source="41" target="20" id="edge_41_to_20"/>
+<edge source="42" target="45" id="edge_42_to_45"/>
+<edge source="42" target="41" id="edge_42_to_41"/>
+<edge source="52" target="53" id="edge_52_to_53"/>
+<edge source="52" target="48" id="edge_52_to_48"/>
+<edge source="52" target="20" id="edge_52_to_20"/>
+<edge source="45" target="42" id="edge_45_to_42"/>
+<edge source="45" target="44" id="edge_45_to_44"/>
+<edge source="53" target="52" id="edge_53_to_52"/>
+<edge source="53" target="54" id="edge_53_to_54"/>
+<edge source="44" target="43" id="edge_44_to_43"/>
+<edge source="44" target="45" id="edge_44_to_45"/>
+<edge source="54" target="53" id="edge_54_to_53"/>
+<edge source="54" target="55" id="edge_54_to_55"/>
+<edge source="43" target="12" id="edge_43_to_12"/>
+<edge source="43" target="44" id="edge_43_to_44"/>
+<edge source="55" target="54" id="edge_55_to_54"/>
+<edge source="55" target="56" id="edge_55_to_56"/>
+<edge source="12" target="11" id="edge_12_to_11"/>
+<edge source="12" target="43" id="edge_12_to_43"/>
+<edge source="56" target="55" id="edge_56_to_55"/>
+<edge source="56" target="57" id="edge_56_to_57"/>
+<edge source="11" target="10" id="edge_11_to_10"/>
+<edge source="11" target="12" id="edge_11_to_12"/>
+<edge source="57" target="56" id="edge_57_to_56"/>
+<edge source="57" target="58" id="edge_57_to_58"/>
+<edge source="10" target="9" id="edge_10_to_9"/>
+<edge source="10" target="11" id="edge_10_to_11"/>
+<edge source="58" target="57" id="edge_58_to_57"/>
+<edge source="58" target="59" id="edge_58_to_59"/>
+<edge source="9" target="8" id="edge_9_to_8"/>
+<edge source="9" target="10" id="edge_9_to_10"/>
+<edge source="59" target="58" id="edge_59_to_58"/>
+<edge source="59" target="60" id="edge_59_to_60"/>
+<edge source="8" target="9" id="edge_8_to_9"/>
+<edge source="8" target="68" id="edge_8_to_68"/>
+<edge source="60" target="59" id="edge_60_to_59"/>
+<edge source="60" target="65" id="edge_60_to_65"/>
+<edge source="67" target="66" id="edge_67_to_66"/>
+<edge source="66" target="65" id="edge_66_to_65"/>
+<edge source="66" target="67" id="edge_66_to_67"/>
+<edge source="65" target="66" id="edge_65_to_66"/>
+<edge source="65" target="60" id="edge_65_to_60"/>
+<edge source="68" target="8" id="edge_68_to_8"/>
+<edge source="68" target="51" id="edge_68_to_51"/>
+<edge source="51" target="50" id="edge_51_to_50"/>
+<edge source="51" target="68" id="edge_51_to_68"/>
+<edge source="50" target="51" id="edge_50_to_51"/>
+</graph></graphml>

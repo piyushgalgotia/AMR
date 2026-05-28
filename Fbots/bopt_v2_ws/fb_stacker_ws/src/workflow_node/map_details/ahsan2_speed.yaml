@@ -1,0 +1,7 @@
+image: ahsan2_speed.pgm
+mode: scale
+resolution: 0.01
+origin: [-3.96, 17.240000000000002, 0]
+negate: 0
+occupied_thresh: 1.0
+free_thresh: 0.0

@@ -1,0 +1,6 @@
+# PoseList.action
+Pose[] pose
+---
+bool success
+---
+string feedback_msg

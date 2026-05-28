@@ -1,0 +1,7 @@
+image: seabird_14_02_final_speed.pgm
+mode: scale
+resolution: 0.02
+origin: [-15.72, -15.030000000000001, 0]
+negate: 0
+occupied_thresh: 1.0
+free_thresh: 0.0

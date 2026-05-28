@@ -1,0 +1,4 @@
+    • [submodule "src/hand_controller_app_module"]
+path = src/hand_controller_app_module
+url = https://github.com/FBsumit/FBAA.git
+branch = ros_client

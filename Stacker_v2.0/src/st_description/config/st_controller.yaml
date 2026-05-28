@@ -1,0 +1,32 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    tricycle_controller:
+      type: tricycle_controller/TricycleController
+
+
+tricycle_controller:
+  ros__parameters:
+
+    # Joints
+    steering_joint_name: "steer_wheel_joint"
+    traction_joint_name: "drive_wheel_joint"
+
+    # Geometry
+    wheelbase: 1.375
+    wheel_radius: 0.230
+    max_steering_angle: 1.57
+
+    # Frames
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    enable_odom_tf: true
+
+    # Control behavior
+    publish_rate: 50
+    cmd_vel_timeout: 500   
+    use_stamped_vel: false

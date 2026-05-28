@@ -1,0 +1,3 @@
+string mailbox_id
+---
+string[] mailbox_data

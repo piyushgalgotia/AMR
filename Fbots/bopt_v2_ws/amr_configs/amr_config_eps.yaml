@@ -1,0 +1,332 @@
+apds:
+  lidar_clustering:
+    lidar_clustering_combined_once:
+      pallet_length: 1.22         # meters (used in calculate_rois)
+      pallet_breadth: 1.22        # meters (used in calculate_rois)
+      lidar_offset: 0.15          # meters
+      roi_width: 0.3              # meters
+      roi_height: 0.3             # meters
+      min_points_per_cluster: 4   # KMeans threshold
+      right_lidar_topic: "Lidar_RFT"
+      left_lidar_topic: "Lidar_LFT"
+      right_lidar_translation: [-0.2585, 0.0]
+      left_lidar_translation: [0.2585, 0.0]
+      right_lidar_rotation: [0.0, 0.0, 0.0]
+      left_lidar_rotation: [0.0, 0.0, 0.0]
+      ideal_middle_offset: [0.0, 0.3]
+      min_clusters_for_pallet: 6
+      KMeans_n_clusters: 1
+      KMeans_random_state: 42
+
+byd_bringup_cpp:
+  byd_odometry_publisher_cpp:
+    can_interface: "can0"
+    publisher_topic: "byd_cpp_odometry"
+    can_id: 0x220
+    drive_wheel_to_load_wheel: 1.531
+    odom_frame: "odom"
+    child_frame: "load_wheel_base_link"
+    timer_period_ms: 25
+    pose_covariance: 0.01
+    twist_covariance: 0.01
+    steering_angle_min: 0
+    steering_angle_max: 90
+    steering_angle_neg_min: -90
+    steering_angle_neg_max: 0
+    steer_angle_threshold_low: 17000
+    steer_angle_threshold_high: 45000
+    steer_angle_max: 65535
+    steer_angle_min: 0
+    steer_angle_mid: 49152
+
+  fb_motor_controller_cpp:
+    can_interface: "can0"
+    wheel_radius: 0.115
+    max_rpm: 5000
+    gear_ratio: 22.2
+    drive_wheel_to_load_wheel: 1.531
+    can_id_traction: 0x212
+    can_id_steering: 0x214
+    throttle_positive_max: 32767
+    throttle_negative_offset: 32768
+    throttle_negative_max: 32767
+    rate_hz: 20
+
+  odot_publisher_cpp:
+    can_interface: "can0"
+    can_id: 0x183
+    publish_topic: "can_odot_data"
+    timer_period_ms: 30
+
+hand_controller_app_module:
+  hand_controller_server:
+    system_manager:
+      communication_protocol: "mqtt" # "tcp"
+      ip: "192.168.2.130"
+      port: 1883 # 12345
+
+    vehicle:
+      ip: "192.168.2.130"
+      tcp_port: 5010
+      udp_port: 5009
+      topics:
+        drive_velocity: "/cmd_vel"
+        position: "/current_pose"
+        current_velocity: "/byd/average_speed"
+        bms: "/bms"
+        safety_state: "/safety_turnoff"
+        drive_state: "/state"
+      commands:
+        cancel_task_node: 'workflow_node'
+        parking_command: "ros2 run workflow_node workflow_node Parking Parking"
+        fork_up_command: "ros2 service call /byd/send_command example_interfaces/srv/Command \"{command: 'up'}\""
+        fork_down_command: "ros2 service call /byd/send_command example_interfaces/srv/Command \"{command: 'down'}\""
+
+indicator_control:
+  indicator_control:
+    can_interface: "can0"
+    can_id: 0x203
+    can_dlc: 8
+    blink_interval_ms: 500
+    stationary_linear_threshold: 0.03    # m/s
+    stationary_angular_threshold: 0.05   # rad/s
+    left_indicator_cmd: 0x02
+    right_indicator_cmd: 0x01
+    off_indicator_cmd: 0x00
+    current_velocity_topic: "/byd/average_speed"
+    twist_queue_size: 10
+
+ldlidar_stl_ros2:
+  ld19_ft_launch:
+    ldlidar_Lidar_LFT:
+      product_name: "LDLiDAR_LD19"
+      topic_name: "Lidar_LFT"
+      frame_id: "Lidar_LFT"
+      port_name: "/dev/Lidar_LFT"
+      port_baudrate: 230400
+      laser_scan_dir: true
+      enable_angle_crop_func: false
+      angle_crop_min: 135.0
+      angle_crop_max: 225.0
+    ldlidar_Lidar_RFT:
+      product_name: "LDLiDAR_LD19"
+      topic_name: "Lidar_RFT"
+      frame_id: "Lidar_RFT"
+      port_name: "/dev/Lidar_RFT"
+      port_baudrate: 230400
+      laser_scan_dir: true
+      enable_angle_crop_func: false
+      angle_crop_min: 35.0
+      angle_crop_max: 130.0
+    base_link_to_Lidar_LFT_tf:
+      translation: [0.135, 0.2585, 0.0]
+      rotation: [-1.5707963267, 3.1415926535, 0]
+      parent_frame: "load_wheel_base_link"
+      child_frame: "Lidar_LFT"
+    base_link_to_Lidar_RFT_tf:
+      translation: [0.135, -0.2585, 0.0]
+      rotation: [-1.5707963267, 3.1415926535, 0]
+      parent_frame: "load_wheel_base_link"
+      child_frame: "Lidar_RFT"
+
+nmpc_controller:
+  nmpc_controller_v2_dd:
+    linear_velocity_publisher_topic: "/velocity"
+    steering_angle_publisher_topic: "/steering_angle"
+    state_publisher_topic: "/state"
+    min_velocity: 0.1
+    max_velocity: 0.5
+    slow_down_distance: 1.0
+    velocity_smoothing_factor: 0.01
+    picking_velocity: 0.1
+    goal_tolerance: 0.05
+    path_file: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path.pkl"
+    speed_control_lookahead: 1.0
+    path_tracking_lookahead: 0.2
+
+  nmpc_controller_v2_dp:
+    linear_velocity_publisher_topic: "/velocity"
+    steering_angle_publisher_topic: "/steering_angle"
+    state_publisher_topic: "/state"
+    min_velocity: 0.1
+    max_velocity: 0.5
+    slow_down_distance: 1.0
+    velocity_smoothing_factor: 0.01
+    picking_velocity: 0.1
+    goal_tolerance: 0.05
+    path_file: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path.pkl"
+    speed_control_lookahead: 1.0
+    path_tracking_lookahead: 0.2
+
+  nmpc_controller_v2_fast:
+    linear_velocity_publisher_topic: "/velocity"
+    steering_angle_publisher_topic: "/steering_angle"
+    state_publisher_topic: "/state"
+    robot_id: "EP_006"
+    min_velocity: 0.2
+    max_velocity: 1.0
+    slow_down_distance: 2.0
+    velocity_smoothing_factor: 0.01
+    stopping_velocity: 0.3
+    goal_tolerance: 0.1
+    path_file: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path.pkl"
+    graphml_file: "/home/fbots/bopt_v2_ws/src/workflow_node/map_details/testing_ground_waypoints.graphml"
+    path_file_in_nodes: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path_in_nodes.pkl" #   speed_control_lookahead: 1.0
+    path_tracking_lookahead: 0.2
+
+  nmpc_controller_v2_park:
+    linear_velocity_publisher_topic: "/velocity"
+    steering_angle_publisher_topic: "/steering_angle"
+    state_publisher_topic: "/state"
+    min_velocity: 0.2
+    max_velocity: 0.2
+    slow_down_distance: 1.0
+    velocity_smoothing_factor: 0.01
+    picking_velocity: 0.15
+    goal_tolerance: 0.05
+    path_file: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path.pkl"
+    speed_control_lookahead: 1.0
+    path_tracking_lookahead: 0.2
+
+  nmpc_controller_v2_pp:
+    linear_velocity_publisher_topic: "/velocity"
+    steering_angle_publisher_topic: "/steering_angle"
+    state_publisher_topic: "/state"
+    min_velocity: 0.1
+    max_velocity: 0.25
+    slow_down_distance: 1.0
+    velocity_smoothing_factor: 0.01
+    picking_velocity: 0.15
+    goal_tolerance: 0.05
+    path_file: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path.pkl"
+    speed_control_lookahead: 1.0
+    path_tracking_lookahead: 0.2
+
+  nmpc_controller_v2_slow:
+    linear_velocity_publisher_topic: "/velocity"
+    steering_angle_publisher_topic: "/steering_angle"
+    state_publisher_topic: "/state"
+    min_velocity: 0.1
+    max_velocity: 0.4
+    slow_down_distance: 0.2
+    velocity_smoothing_factor: 0.01
+    stopping_velocity: 0.4
+    goal_tolerance: 0.05
+    path_file: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path.pkl"
+    speed_control_lookahead: 1.0
+    path_tracking_lookahead: 0.2
+
+safety_light:
+  safety_light_node:
+    can_interface: "can0"
+    can_commands:
+      safe: "203#48"      # banner
+      warning: "203#20"   # banner
+      danger: "203#10"    # banner
+    topic: "safety_status"
+    queue_size: 10
+
+workflow_node:
+  workflow_node:
+    database_path: "/home/fbots/bopt_v2_ws/src/workflow_node/map_details/testing_ground_wn.db"
+    graphml_path: "/home/fbots/bopt_v2_ws/src/workflow_node/map_details/testing_ground_waypoints.graphml"
+    constructed_rs_path: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/constructed_rs_path.pkl"
+    mqtt_broker: "192.168.68.71"
+    robot_ip: "192.168.68.75"
+    robot_id: "EP_006"
+    parking_gap_threshold: 0.2
+    movement_gap_threshold: 0.2
+    rs_path_scale: 1
+    rs_path_turn_radius: 0.75
+    spline_path:
+      scale: 1.0
+      runway_length: 0.0
+      spacing: 0.01
+      runway_steps: 20
+    parking_control:
+      scale: 1
+      step_size: 0.01
+      backup_distance: 0.8
+      pallet_length: 1.3
+      turn_radius_first: 0.9
+      runway_length_first: 0
+      turn_radius_second: 0.9
+      runway_length_second: 1
+      turn_radius_third: 0.3
+      runway_length_third: 0
+      turn_radius_fourth: 0.3
+      runway_length_fourth: 0
+      turn_radius_fifth: 0.3
+      runway_length_fifth: -1
+    pp_control:
+      scale: 1
+      step_size: 0.01
+      backup_distance: 0.6
+      pallet_length: 1.3
+      turn_radius_first: 0.9
+      runway_length_first: 0
+      turn_radius_second: 0.9
+      runway_length_second: 1
+      turn_radius_third: 0.3
+      runway_length_third: 0
+      turn_radius_fourth: 0.3
+      runway_length_fourth: 0
+      turn_radius_fifth: 0.3
+      runway_length_fifth: -1
+
+ros2_mqtt_bridge:
+  mqtt_bridge:
+    mqtt_broker: "192.168.68.71"      # Or use: !ENV ${MQTT_BROKER}
+    mqtt_port: 1883
+    reconnect_delay: 5
+    robot_id: "EP_006"              # Or use: !ENV ${ROBOT_ID}
+    robot_ip: "192.168.68.75"         # Or use: !ENV ${ROBOT_IP}
+    robot_length: 0.45
+    robot_width: 0.45
+    ros2_topics:
+      current_pose: "current_pose"
+      odometry: "odometry/filtered"
+      remaining_path: "remaining_path"
+      task_request: "EP_006/task_request"
+      add_nodes: "add_nodes"
+      local_path_active: "EP_006/local_path_active"
+      task: "EP_006/task"
+      conflict_action: "EP_006/conflict_action"
+      task_action: "EP_006/task_action"
+      robot_dimensions: "robot_dimensions"
+    mqtt_topics:
+      task: "EP_006/task"
+      conflict_action: "EP_006/conflict_action"
+      task_action: "EP_006/task_action"
+      action_response: "fms/action_response"
+      local_path_active: "EP_006/local_path_active"
+      current_pose: "EP_006/current_pose"
+      task_request: "EP_006/task_request"
+      dimensions: "EP_006/dimensions"
+      odometry: "EP_006/odometry"
+      remaining_path: "EP_006/remaining_path"
+      add_nodes: "EP_006/add_nodes"
+    publish_dimensions_period: 5.0
+    path_list_file: "/home/fbots/bopt_v2_ws/src/workflow_node/workflow_node/path_list.json"
+
+zone_tracker_cpp:
+  zone_tracking:
+    default_params_file: ""
+    use_current_pose: false
+    rate: 20.0
+    keepout_zone_map_yaml: ""
+    speed_zone_map_yaml: ""
+    vehicle_corners_anticlock: []
+    marker_color_keepout: [1.0, 0.0, 0.0]  # Red
+    marker_scale: 0.1
+
+
+byd_pose_correction_node_cpp:
+  pose_correction_node:
+    xy_goal_tolerance: 0.05
+    yaw_goal_tolerance: 0.015
+    max_angular_velocity: 0.2
+    cmd_vel_topic: "/cmd_vel"
+    pose_topic: "/current_pose"
+    timer_period_ms: 50
+    angular_gain: 1.75

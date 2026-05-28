@@ -1,0 +1,26 @@
+[
+    {
+        "height": "320 mm",
+        "id": 1,
+        "level": "1",
+        "pose": 0,
+        "station_name": "A1",
+        "steps": 42,
+        "x": 951,
+        "x_meter": 47.57,
+        "y": 964,
+        "y_meter": 48.22
+    },
+    {
+        "height": "320 mm",
+        "id": 2,
+        "level": "1",
+        "pose": 0,
+        "station_name": "B1",
+        "steps": 43,
+        "x": 1155,
+        "x_meter": 57.75,
+        "y": 1078,
+        "y_meter": 53.93
+    }
+]

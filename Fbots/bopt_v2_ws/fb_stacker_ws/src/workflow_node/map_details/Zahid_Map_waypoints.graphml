@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d0" for="node" attr.name="position" attr.type="string"/>
+<graph edgedefault="directed"><node id="12">
+  <data key="d0">6.01,7.22</data>
+</node>
+<node id="14">
+  <data key="d0">7.59,7.22</data>
+</node>
+<node id="15">
+  <data key="d0">8.95,7.18</data>
+</node>
+<node id="16">
+  <data key="d0">10.09,7.18</data>
+</node>
+<node id="17">
+  <data key="d0">4.7,7.11</data>
+</node>
+<edge source="12" target="14" id="edge_12_to_14"/>
+<edge source="12" target="17" id="edge_12_to_17"/>
+<edge source="14" target="12" id="edge_14_to_12"/>
+<edge source="14" target="15" id="edge_14_to_15"/>
+<edge source="15" target="14" id="edge_15_to_14"/>
+<edge source="15" target="16" id="edge_15_to_16"/>
+<edge source="16" target="15" id="edge_16_to_15"/>
+<edge source="17" target="12" id="edge_17_to_12"/>
+</graph></graphml>

@@ -1,0 +1,432 @@
+amcl:
+  ros__parameters:
+    use_sim_time: False
+    alpha1: 0.05
+    alpha2: 0.05
+    alpha3: 0.03
+    alpha4: 0.05
+    alpha5: 0.2
+    base_frame_id: "load_wheel_base_link"
+    beam_skip_distance: 0.5
+    beam_skip_error_threshold: 0.9
+    beam_skip_threshold: 0.5
+    do_beamskip: true
+    global_frame_id: "map"
+    lambda_short: 0.2
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 25.0
+    laser_min_range: 1.0
+    laser_model_type: "likelihood_field"
+    max_beams: 500
+    max_particles: 7000
+    min_particles: 2000
+    odom_frame_id: "odom"
+    pf_err: 0.03
+    pf_z: 0.99
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    resample_interval: 2
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"   #"nav2_amcl::OmniMotionModel"
+    save_pose_rate: 0.5
+    sigma_hit: 0.1 #if your sensor is very accurate, you might set a smaller sigma_hit, while if your sensor is somewhat noisy, you might choose a larger sigma_hit.
+    tf_broadcast: true
+    transform_tolerance: 1.0
+    update_min_a: 0.01
+    update_min_d: 0.01
+    z_hit: 0.7
+    z_max: 0.05
+    z_rand: 0.3
+    z_short: 0.05
+    scan_topic: scan
+
+
+amcl_map_client:
+  ros__parameters:
+    use_sim_time: False
+
+amcl_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: False
+    global_frame: map
+    robot_base_frame: load_wheel_base_link
+    odom_topic: /odom
+    bt_loop_duration: 10
+    default_server_timeout: 20
+    enable_groot_monitoring: True
+    groot_zmq_publisher_port: 1666
+    groot_zmq_server_port: 1667
+    default_nav_to_pose_bt_xml: "/home/byd3/bopt_ws/src/navigation2/nav2_bt_navigator/behavior_trees/byd_navigate_to_pose_w_replanning_and_recovery.xml"
+    # default_nav_through_poses_bt_xml: "nav2_bt_navigator/byd_navigate_through_poses_w_replanning_and_recovery.xml"
+    # 'default_nav_through_poses_bt_xml' and 'default_nav_to_pose_bt_xml' are use defaults:
+    # nav2_bt_navigator/navigate_to_pose_w_replanning_and_recovery.xml
+    # nav2_bt_navigator/navigate_through_poses_w_replanning_and_recovery.xml
+    # They can be set here or via a RewrittenYaml remap from a parent launch file to Nav2.
+    plugin_lib_names:
+    - nav2_compute_path_to_pose_action_bt_node
+    - nav2_compute_path_through_poses_action_bt_node
+    - nav2_follow_path_action_bt_node
+    - nav2_back_up_action_bt_node
+    - nav2_spin_action_bt_node
+    - nav2_wait_action_bt_node
+    - nav2_clear_costmap_service_bt_node
+    - nav2_is_stuck_condition_bt_node
+    - nav2_goal_reached_condition_bt_node
+    - nav2_goal_updated_condition_bt_node
+    - nav2_initial_pose_received_condition_bt_node
+    - nav2_reinitialize_global_localization_service_bt_node
+    - nav2_rate_controller_bt_node
+    - nav2_distance_controller_bt_node
+    - nav2_speed_controller_bt_node
+    - nav2_truncate_path_action_bt_node
+    - nav2_goal_updater_node_bt_node
+    - nav2_recovery_node_bt_node
+    - nav2_pipeline_sequence_bt_node
+    - nav2_round_robin_node_bt_node
+    - nav2_transform_available_condition_bt_node
+    - nav2_time_expired_condition_bt_node
+    - nav2_distance_traveled_condition_bt_node
+    - nav2_single_trigger_bt_node
+    - nav2_is_battery_low_condition_bt_node
+    - nav2_navigate_through_poses_action_bt_node
+    - nav2_navigate_to_pose_action_bt_node
+    - nav2_remove_passed_goals_action_bt_node
+    - nav2_planner_selector_bt_node
+    - nav2_controller_selector_bt_node
+    - nav2_goal_checker_selector_bt_node
+
+bt_navigator_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+
+controller_server:
+  ros__parameters:
+    use_sim_time: False
+    controller_frequency: 30.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugins: ["goal_checker"]
+    controller_plugins: ["FollowPath"]
+    speed_limit_topic: "/speed_limit"
+    odom_topic: "odometry/filtered"
+
+
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.5
+      movement_time_allowance: 10.0
+    goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.3
+      yaw_goal_tolerance: 0.3
+      stateful: True
+    # FollowPath:
+    #   plugin: "nav2_rotation_shim_controller::RotationShimController"
+    #   primary_controller: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+    #   angular_dist_threshold: 0.785
+    #   forward_sampling_distance: 0.5
+    #   rotate_to_heading_angular_vel: 0.5
+    #   max_angular_accel: 3.2
+    #   simulate_ahead_time: 1.0
+    FollowPath:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 1.0
+      lookahead_dist: 0.1
+      min_lookahead_dist: 1.0
+      max_lookahead_dist: 3.0
+      lookahead_time: 2.0
+      rotate_to_heading_angular_vel: 0.1
+      transform_tolerance: 1.0
+      use_velocity_scaled_lookahead_dist: true
+      min_approach_linear_velocity: 0.1 #0.05
+      approach_velocity_scaling_dist: 3.5
+      use_collision_detection: false
+      max_allowed_time_to_collision_up_to_carrot: 3.0
+      use_regulated_linear_velocity_scaling: true
+      use_cost_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 2.0
+      regulated_linear_scaling_min_speed: 0.11
+      use_rotate_to_heading: false
+      allow_reversing: true
+      rotate_to_heading_min_angle: 0.785
+      max_angular_accel: 0.03
+      max_robot_pose_search_dist: 10.0
+      use_interpolation: true
+      # cost_scaling_dist: 1.0
+      # cost_scaling_gain: 0.8
+      # inflation_cost_scaling_factor: 2.0
+
+controller_server_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 5.0
+      global_frame: map
+      robot_base_frame: load_wheel_base_link
+      use_sim_time: False
+      rolling_window: True
+      width: 10
+      height: 10
+      # origin_x: 0.0
+      # origin_y: 0.0
+
+      resolution: 0.01
+      footprint: "[ [0.2, 0.65], [0.2, -0.65], [-1.2, -0.65], [-1.75, -0.5], [-1.75, 0.5], [-1.2, 0.65]]"
+      plugins: ["obstacle_layer", "inflation_layer"]
+      filters: ["keepout_filter"]
+      keepout_filter:
+        plugin: "nav2_costmap_2d::KeepoutFilter"
+        enabled: True
+        filter_info_topic: "/costmap_keepout_filter_info_server"
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 1.0
+        inflation_radius: 0.1
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+      static_layer:
+        map_subscribe_transient_local: True
+      always_send_full_costmap: False
+  local_costmap_client:
+    ros__parameters:
+      use_sim_time: False
+  local_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: False
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 5.0
+      global_frame: map
+      robot_base_frame: load_wheel_base_link
+      use_sim_time: False
+      # robot_radius: 1.65
+      resolution: 0.01
+      track_unknown_space: true
+      footprint: "[ [0.2, 0.65], [0.2, -0.65], [-1.2, -0.65], [-1.75, -0.5],[-1.75, 0.5], [-1.2, 0.65]]" #"[ [0.35, 0.5], [0.35, -0.5], [-2.0, -0.5], [-2.0, 0.5] ]"
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      filters: ["inflation_layer","keepout_filter", "speed_filter"]
+      keepout_filter: 
+        plugin: "nav2_costmap_2d::KeepoutFilter"
+        enabled: True
+        filter_info_topic: "/costmap_keepout_filter_info_server"
+      speed_filter:
+        plugin: "nav2_costmap_2d::SpeedFilter"
+        enabled: True
+        filter_info_topic: "/costmap_speed_filter_info_server"
+        speed_limit_topic: "/speed_limit"
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 2.6
+        inflation_radius: 3.0
+      always_send_full_costmap: True
+  global_costmap_client:
+    ros__parameters:
+      use_sim_time: False
+  global_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: False
+
+
+costmap_keepout_filter_info_server:
+  ros__parameters:
+    use_sim_time: False
+    type: 0
+    filter_info_topic: "/costmap_keepout_filter_info_server"
+    mask_topic: "/keepout_filter_mask"
+    base: 0.0
+    multiplier: 1.0
+
+keepout_filter_mask_server:
+  ros__parameters:
+    use_sim_time: False
+    frame_id: "map"
+    topic_name: "/keepout_filter_mask"
+    yaml_filename: "/home/byd3/bopt_ws/src/byd_bopt/byd_bopt_navigation2/map/seabird_14_02_keepout.yaml"
+
+costmap_speed_filter_info_server:
+  ros__parameters:
+    use_sim_time: False
+    type: 1
+    filter_info_topic: "/costmap_speed_filter_info_server"
+    mask_topic: "/speed_filter_mask"
+    base: 100.0
+    multiplier: -1.0
+
+speed_filter_mask_server:
+  ros__parameters:
+    use_sim_time: False
+    frame_id: "map"
+    topic_name: "/speed_filter_mask"
+    yaml_filename: "/home/byd3/bopt_ws/src/byd_bopt/byd_bopt_navigation2/map/seabird_14_02_final_speed.yaml"
+
+
+map_server:
+  ros__parameters:
+    use_sim_time: False
+    yaml_filename: "/home/byd3/bopt_ws/src/byd_bopt/byd_bopt_navigation2/map/seabird_14_02_final.yaml"
+
+map_saver:
+  ros__parameters:
+    use_sim_time: False
+    save_map_timeout: 5.0
+    free_thresh_default: 0.25
+    occupied_thresh_default: 0.65
+    map_subscribe_transient_local: True
+
+planner_server:
+  ros__parameters:
+    planner_plugins: ["GridBased"]
+    use_sim_time: False
+
+    GridBased:
+      plugin: "nav2_smac_planner/SmacPlannerHybrid"
+      downsample_costmap: true           # whether or not to downsample the map
+      downsampling_factor: 10     # multiplier for the resolution of the costmap layer (e.g. 2 on a 5cm costmap would be 10cm)
+      tolerance: 0.05                     # dist-to-goal heuristic cost (distance) for valid tolerance endpoints if exact goal cannot be found.
+      allow_unknown: false                 # allow traveling in unknown space
+      max_iterations: 10000000             # maximum total iterations to search for before failing (in case unreachable), set to -1 to disable
+      max_on_approach_iterations: 1000    # Maximum number of iterations after within tolerances to continue to tlsery to find exact solution
+      max_planning_time: 40.0              # max time in s for planner to plan, smooth
+      motion_model_for_search: "REEDS_SHEPP"    # Hybrid-A* Dubin, Redds-Shepp
+      angle_quantization_bins: 72         # Number of angle bins for search
+      analytic_expansion_ratio: 3.5       # The ratio to attempt analytic expansions during search for final approach.
+      analytic_expansion_max_length: 9.0  # For Hybrid/Lattice nodes: The maximum length of the analytic expansion to be considered valid to prevent unsafe shortcutting
+      minimum_turning_radius: 1.9 # minimum turning radius in m of path / vehicle
+      reverse_penalty: 2.0               # Penalty to apply if motion is reversing, must be => 1
+      change_penalty: 0.0                 # Penalty to apply if motion is changing directions (L to R), must be >= 0
+      non_straight_penalty: 1.0           # Penalty to apply if motion is non-straight, must be => 1
+      cost_penalty: 3.5                  # Penalty to apply to higher cost areas whexn adding into the obstacle map dynamic programming distance expansion heuristic. This drives the robot more towards the center of passages. A value between 1.3 - 3.5 is reasonable.
+      retrospective_penalty: 0.015
+      lookup_table_size: 20.0             # Size of the dubin/reeds-sheep distance window to cache, in meters.
+      cache_obstacle_heuristic: True     # Cache the obstacle map dynamic programming distance expansion heuristic between subsiquent replannings of the same goal location. Dramatically speeds up replanning performance (40x) if costmap is largely static.
+      smooth_path: True               # If true, does a simple and quick smoothing post-processing to the path
+
+      smoother:
+        max_iterations: 1000
+        w_smooth: 0.3
+        w_data: 0.2
+        tolerance: 1.0e-10
+        do_refinement: true
+        refinement_num: 2
+
+planner_server_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+recoveries_server:
+  ros__parameters:
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    recovery_plugins: ["spin", "backup", "wait"]
+    spin:
+      plugin: "nav2_recoveries/Spin"
+    backup:
+      plugin: "nav2_recoveries/BackUp"
+    wait:
+      plugin: "nav2_recoveries/Wait"
+    global_frame: odom
+    robot_base_frame: load_wheel_base_link
+    transform_timeout: 1.0
+    use_sim_time: False
+    simulate_ahead_time: 0.1
+    max_rotational_vel: 0.3
+    min_rotational_vel: 0.1
+    rotational_acc_lim: 1.0
+
+robot_state_publisher:
+  ros__parameters:
+    use_sim_time: False
+
+waypoint_follower:
+  ros__parameters:
+    loop_rate: 20
+    stop_on_failure: false
+    waypoint_task_executor_plugin: "wait_at_waypoint"   
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: True
+      waypoint_pause_duration: 200
+
+velocity_smoother:
+  ros__parameters:
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: "OPEN_LOOP"
+    max_velocity: [1.67, 0.0, 1.0]
+    min_velocity: [-1.67, 0.0, -1.0]
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+    max_accel: [0.3, 0.0, 0.2]
+    max_decel: [-0.3, 0.0, -0.2]
+    odom_topic: "odometry/filtered"
+    odom_duration: 0.1
+
+# collision_monitor:
+  # ros__parameters:
+  #   use_sim_time: True
+  #   base_frame_id: "load_wheel_base_link"
+  #   odom_frame_id: "odom"
+  #   cmd_vel_in_topic: "cmd_vel_raw"
+  #   cmd_vel_out_topic: "cmd_vel"
+  #   transform_tolerance: 0.5
+  #   source_timeout: 5.0
+  #   stop_pub_timeout: 2.0
+  #   polygons: ["PolygonStop", "PolygonSlow"]
+  #   PolygonStop:
+  #     type: "polygon"
+  #     points: [0.4, 0.3, 0.4, -0.3, 0.0, -0.3, 0.0, 0.3]
+  #     action_type: "stop"
+  #     min_points: 4  # max_points: 3 for Humble
+  #     visualize: True
+  #     polygon_pub_topic: "polygon_stop"
+  #   PolygonSlow:
+  #     type: "polygon"
+  #     points: [0.2, 0.65], [0.2, -0.65], [-1.2, -0.65], [-1.75, -0.5],[-1.75, 0.5], [-1.2, 0.65]
+  #     action_type: "slowdown"
+  #     min_points: 4  # max_points: 3 for Humble
+  #     slowdown_ratio: 0.3
+  #     visualize: True
+  #     polygon_pub_topic: "polygon_slowdown"
+  #   observation_sources: ["scan"]
+  #   scan:
+  #     type: "scan"
+  #     topic: "scan"

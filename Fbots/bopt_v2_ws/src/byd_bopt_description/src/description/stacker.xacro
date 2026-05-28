@@ -1,0 +1,294 @@
+<?xml version="1.0"?>
+<robot name="stacker" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!--===================
+    PROPERTIES
+  ===================-->
+  <!-- default inertial placeholders -->
+  <xacro:property name="default_mass" value="1.0"/>
+  <xacro:property name="default_ixx"  value="0.01"/>
+  <xacro:property name="default_iyy"  value="0.01"/>
+  <xacro:property name="default_izz"  value="0.01"/>
+
+  <!-- base_link dimensions & offset -->
+  <xacro:property name="base_length"      value="0.672"/>
+  <xacro:property name="base_width"       value="0.85"/>
+  <xacro:property name="base_height"      value="0.846"/>
+  <xacro:property name="base_visual_z"    value="0.423"/>
+
+  <!-- mast -->
+  <xacro:property name="mast_x"           value="0.177"/>
+  <xacro:property name="mast_y"           value="0.85"/>
+  <xacro:property name="mast_z"           value="2.02"/>
+  <xacro:property name="mast_origin_x"    value="0.4245"/>
+  <xacro:property name="mast_origin_z"    value="1.01"/>
+
+  <!-- fork tips -->
+  <xacro:property name="forktip_x"        value="1.15"/>
+  <xacro:property name="forktip_y"        value="0.19"/>
+  <xacro:property name="forktip_z"        value="0.07"/>
+  <xacro:property name="forktip_offset_x" value="0.6635"/>
+  <xacro:property name="forktip_offset_y" value="0.19075"/>
+  <xacro:property name="forktip_offset_z" value="-0.975"/>
+
+  <!-- little lidars on fork tips -->
+  <xacro:property name="lidar_radius"     value="0.0173"/>
+  <xacro:property name="lidar_length"     value="0.035"/>
+  <xacro:property name="lidar_offset_x"   value="1.5745"/>
+  <xacro:property name="lidar_offset_y"   value="0.19075"/>
+
+  <!-- GTB-6 sensor -->
+  <xacro:property name="GTB_x"            value="0.02085"/>
+  <xacro:property name="GTB_y"            value="0.031"/>
+  <xacro:property name="GTB_z"            value="0.012"/>
+  <xacro:property name="GTB_offset_x"     value="0.523"/>
+
+  <!-- pillar -->
+  <xacro:property name="pillar_x"         value="0.08"/>
+  <xacro:property name="pillar_y"         value="0.22"/>
+  <xacro:property name="pillar_z"         value="1.2"/>
+  <xacro:property name="pillar_offset_z"  value="1.446"/>
+
+  <!-- navigation lidar -->
+  <xacro:property name="nav_lidar_radius" value="0.053"/>
+  <xacro:property name="nav_lidar_length" value="0.1165"/>
+  <xacro:property name="nav_lidar_offset_z" value="2.046"/>
+
+  <!-- wheels -->
+  <xacro:property name="wheel_drive_radius" value="0.12"/>
+  <xacro:property name="wheel_drive_length" value="0.08"/>
+  <xacro:property name="wheel_drive_offset_z" value="0.098"/>
+
+  <xacro:property name="wheel_caster_radius" value="0.04"/>
+  <xacro:property name="wheel_caster_length" value="0.07"/>
+  <xacro:property name="caster_offset_x"      value="0.125"/>
+  <xacro:property name="caster_offset_z"      value="-0.017"/>
+
+  <!--===================
+    MACROS
+  ===================-->
+  <!-- box-shaped link -->
+  <xacro:macro name="box_link" params="
+      name sx sy sz
+      ox oy oz r0 r1 r2
+      mat mat_color">
+    <link name="${name}">
+      <visual>
+        <origin xyz="${ox} ${oy} ${oz}" rpy="${r0} ${r1} ${r2}"/>
+        <geometry>
+          <box size="${sx} ${sy} ${sz}"/>
+        </geometry>
+        <material name="${mat}">
+          <color rgba="${mat_color}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="${ox} ${oy} ${oz}" rpy="${r0} ${r1} ${r2}"/>
+        <geometry>
+          <box size="${sx} ${sy} ${sz}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="${ox} ${oy} ${oz}" rpy="${r0} ${r1} ${r2}"/>
+        <mass   value="${default_mass}"/>
+        <inertia
+          ixx="${default_ixx}" iyy="${default_iyy}" izz="${default_izz}"
+          ixy="0.0" ixz="0.0" iyz="0.0"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- cylinder-shaped link -->
+  <xacro:macro name="cylinder_link" params="
+      name radius length
+      ox oy oz r0 r1 r2
+      mat mat_color">
+    <link name="${name}">
+      <visual>
+        <origin xyz="${ox} ${oy} ${oz}" rpy="${r0} ${r1} ${r2}"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+        <material name="${mat}">
+          <color rgba="${mat_color}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="${ox} ${oy} ${oz}" rpy="${r0} ${r1} ${r2}"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="${ox} ${oy} ${oz}" rpy="${r0} ${r1} ${r2}"/>
+        <mass   value="${default_mass}"/>
+        <inertia
+          ixx="${default_ixx}" iyy="${default_iyy}" izz="${default_izz}"
+          ixy="0.0" ixz="0.0" iyz="0.0"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- fixed joint -->
+  <xacro:macro name="fixed_joint" params="
+      name parent child
+      ox oy oz r0 r1 r2">
+    <joint name="${name}" type="fixed">
+      <parent link="${parent}"/>
+      <child  link="${child}"/>
+      <origin xyz="${ox} ${oy} ${oz}" rpy="${r0} ${r1} ${r2}"/>
+    </joint>
+  </xacro:macro>
+
+  <!--===================
+    ROBOT BODY
+  ===================-->
+  <!-- base_link -->
+  <xacro:box_link
+    name="base_link"
+    sx="${base_length}" sy="${base_width}" sz="${base_height}"
+    ox="0" oy="0" oz="${base_visual_z}"
+    r0="0" r1="0" r2="0"
+    mat="Grey" mat_color="0.5 0.5 0.5 1.0"/>
+
+  <!-- mast -->
+  <xacro:box_link
+    name="mast"
+    sx="${mast_x}" sy="${mast_y}" sz="${mast_z}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Grey" mat_color="0.5 0.5 0.5 1.0"/>
+  <xacro:fixed_joint
+    name="base_to_mast"
+    parent="base_link" child="mast"
+    ox="${mast_origin_x}" oy="0" oz="${mast_origin_z}"
+    r0="0" r1="0" r2="0"/>
+
+  <!-- fork tips -->
+  <xacro:box_link
+    name="forktip_left"
+    sx="${forktip_x}" sy="${forktip_y}" sz="${forktip_z}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Grey" mat_color="0.5 0.5 0.5 1.0"/>
+  <xacro:fixed_joint
+    name="mast_to_forktip_left"
+    parent="mast" child="forktip_left"
+    ox="${forktip_offset_x}" oy="${forktip_offset_y}" oz="${forktip_offset_z}"
+    r0="0" r1="0" r2="0"/>
+
+  <xacro:box_link
+    name="forktip_right"
+    sx="${forktip_x}" sy="${forktip_y}" sz="${forktip_z}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Grey" mat_color="0.5 0.5 0.5 1.0"/>
+  <xacro:fixed_joint
+    name="mast_to_forktip_right"
+    parent="mast" child="forktip_right"
+    ox="${forktip_offset_x}" oy="-${forktip_offset_y}" oz="${forktip_offset_z}"
+    r0="0" r1="0" r2="0"/>
+
+  <!-- small lidars on fork tips -->
+  <xacro:cylinder_link
+    name="forktip_left_lidar"
+    radius="${lidar_radius}" length="${lidar_length}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Blue" mat_color="0 0 1 1"/>
+  <xacro:fixed_joint
+    name="base_link_to_forktip_left_lidar"
+    parent="base_link" child="forktip_left_lidar"
+    ox="${lidar_offset_x}" oy="${lidar_offset_y}" oz="0"
+    r0="0" r1="0" r2="0"/>
+
+  <xacro:cylinder_link
+    name="forktip_right_lidar"
+    radius="${lidar_radius}" length="${lidar_length}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Blue" mat_color="0 0 1 1"/>
+  <xacro:fixed_joint
+    name="base_link_to_forktip_right_lidar"
+    parent="base_link" child="forktip_right_lidar"
+    ox="${lidar_offset_x}" oy="-${lidar_offset_y}" oz="0"
+    r0="0" r1="0" r2="0"/>
+
+  <!-- GTB-6 -->
+  <xacro:box_link
+    name="GTB-6"
+    sx="${GTB_x}" sy="${GTB_y}" sz="${GTB_z}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Blue" mat_color="0 0 1 1"/>
+  <xacro:fixed_joint
+    name="base_link_to_GTB-6"
+    parent="base_link" child="GTB-6"
+    ox="${GTB_offset_x}" oy="0" oz="0"
+    r0="0" r1="0" r2="0"/>
+
+  <!-- pillar -->
+  <xacro:box_link
+    name="pillar"
+    sx="${pillar_x}" sy="${pillar_y}" sz="${pillar_z}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Grey" mat_color="0.5 0.5 0.5 1.0"/>
+  <xacro:fixed_joint
+    name="base_to_pillar"
+    parent="base_link" child="pillar"
+    ox="0" oy="0" oz="${pillar_offset_z}"
+    r0="0" r1="0" r2="0"/>
+
+  <!-- navigation lidar -->
+  <xacro:cylinder_link
+    name="navigation_lidar"
+    radius="${nav_lidar_radius}" length="${nav_lidar_length}"
+    ox="0" oy="0" oz="0"
+    r0="0" r1="0" r2="0"
+    mat="Red" mat_color="1 0 0 1"/>
+  <xacro:fixed_joint
+    name="base_link_to_navigation_lidar"
+    parent="base_link" child="navigation_lidar"
+    ox="0" oy="0" oz="${nav_lidar_offset_z}"
+    r0="0" r1="0" r2="0"/>
+
+  <!-- drive wheel -->
+  <xacro:cylinder_link
+    name="drive_wheel"
+    radius="${wheel_drive_radius}" length="${wheel_drive_length}"
+    ox="0" oy="0" oz="0"
+    r0="1.5708" r1="0" r2="0"
+    mat="Yellow" mat_color="1 1 0 1"/>
+  <xacro:fixed_joint
+    name="base_link_to_drive_wheel"
+    parent="base_link" child="drive_wheel"
+    ox="0" oy="0" oz="${wheel_drive_offset_z}"
+    r0="0" r1="0" r2="0"/>
+
+  <!-- caster wheels -->
+  <xacro:cylinder_link
+    name="left_caster_wheel"
+    radius="${wheel_caster_radius}" length="${wheel_caster_length}"
+    ox="0" oy="0" oz="0"
+    r0="1.5708" r1="0" r2="0"
+    mat="Yellow" mat_color="1 1 0 1"/>
+  <xacro:fixed_joint
+    name="forktip_left_to_left_caster_wheel"
+    parent="forktip_left" child="left_caster_wheel"
+    ox="${caster_offset_x}" oy="0" oz="${caster_offset_z}"
+    r0="0" r1="0" r2="0"/>
+
+  <xacro:cylinder_link
+    name="right_caster_wheel"
+    radius="${wheel_caster_radius}" length="${wheel_caster_length}"
+    ox="0" oy="0" oz="0"
+    r0="1.5708" r1="0" r2="0"
+    mat="Yellow" mat_color="1 1 0 1"/>
+  <xacro:fixed_joint
+    name="forktip_right_to_right_caster_wheel"
+    parent="forktip_right" child="right_caster_wheel"
+    ox="${caster_offset_x}" oy="0" oz="${caster_offset_z}"
+    r0="0" r1="0" r2="0"/>
+
+</robot>

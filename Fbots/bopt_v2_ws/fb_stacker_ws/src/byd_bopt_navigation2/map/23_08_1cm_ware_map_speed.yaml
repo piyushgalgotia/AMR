@@ -1,0 +1,7 @@
+image: 23_08_1cm_ware_map_speed.pgm
+mode: scale
+resolution: 0.01
+origin: [-0.46, -0.6199999999999974, 0]
+negate: 0
+occupied_thresh: 1.0
+free_thresh: 0.0

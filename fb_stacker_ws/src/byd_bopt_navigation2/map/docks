@@ -1,0 +1,30 @@
+[
+    {
+        "dock_name": "D1",
+        "dock_pose_w": 0.0071,
+        "dock_pose_z": -1.0,
+        "dock_x": -2.734999,
+        "dock_y": 3.034999,
+        "dx": 1775,
+        "dx_meter": 17.75,
+        "dy": 1745,
+        "dy_meter": 17.45,
+        "id": null,
+        "station_link": "T1",
+        "steps": "13"
+    },
+    {
+        "dock_name": "D2",
+        "dock_pose_w": 0.7071,
+        "dock_pose_z": -0.7071,
+        "dock_x": 6.575001,
+        "dock_y": -2.525001,
+        "dx": 2706,
+        "dx_meter": 27.06,
+        "dy": 2301,
+        "dy_meter": 23.01,
+        "id": null,
+        "station_link": "T2",
+        "steps": "15"
+    }
+]

@@ -1,0 +1,34 @@
+<CycloneDDS xmlns="https://cdds.io/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://cdds.io/config https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd">
+    <Domain id="any">
+         <General>
+           <!-- <Interfaces> -->
+              <!-- <NetworkInterface name="wlp4s0"  multicast="false" /> -->
+           <!-- </Interfaces> -->
+           <NetworkInterfaceAddress>lo</NetworkInterfaceAddress>
+            <!-- <NetworkInterfaceAddress>enp5s0</NetworkInterfaceAddress> -->
+ 
+            <!-- <AllowMulticast>default</AllowMulticast> -->
+           <!-- <AllowMulticast>true</AllowMulticast> -->
+           <!-- <EnableMulticastLoopback>true</EnableMulticastLoopback> -->
+        </General>
+ 
+        <Discovery>
+            <Peers>
+                <!-- <Peer address="192.168.2.105"/>
+                <Peer address="192.168.2.119"/>
+                <Peer address="192.168.2.133"/>
+                <Peer address="10.0.10.10"/> -->
+ 
+            </Peers>
+            <ParticipantIndex>auto</ParticipantIndex>
+            <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>
+        </Discovery>
+        <!--
+        <Tracing>
+            <Verbosity>config</Verbosity>
+            <OutputFile>stdout</OutputFile>
+        </Tracing>
+        -->
+    </Domain>
+</CycloneDDS>
+
